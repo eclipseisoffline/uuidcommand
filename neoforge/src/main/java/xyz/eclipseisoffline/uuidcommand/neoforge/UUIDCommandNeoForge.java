@@ -2,7 +2,7 @@ package xyz.eclipseisoffline.uuidcommand.neoforge;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.common.NeoForge;
@@ -25,9 +25,9 @@ public class UUIDCommandNeoForge extends UUIDCommand {
     }
 
     @Override
-    protected void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> registerer) {
+    protected void registerClientCommands(Consumer<CommandDispatcher<SuggestionContext>> registerer) {
         NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> {
-            //noinspection rawtypes,unchecked - CommandSourceStack is a SharedSuggestionProvider
+            //noinspection rawtypes,unchecked - CommandSourceStack is a SuggestionContext
             registerer.accept((CommandDispatcher) event.getDispatcher());
         });
     }

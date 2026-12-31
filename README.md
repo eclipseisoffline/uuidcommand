@@ -22,7 +22,8 @@ This mod is licensed under GNU LGPLv3.
 
 | Minecraft Version | Status       |
 |-------------------|--------------|
-| 26.2.x            | ✅ Current    |
+| 26.4.x            | ✅ Current    |
+| 26.2.x            | ✔️ Available |
 | 26.1.x            | ✔️ Available |
 | 1.21.11           | ✔️ Available |
 | 1.21.9+10         | ✔️ Available |

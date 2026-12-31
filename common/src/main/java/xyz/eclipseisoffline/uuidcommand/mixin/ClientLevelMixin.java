@@ -3,7 +3,7 @@ package xyz.eclipseisoffline.uuidcommand.mixin;
 import java.util.List;
 import java.util.function.Predicate;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.util.AbortableIterationConsumer;
+import net.minecraft.util.Continuation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.entity.LevelEntityGetter;
@@ -24,10 +24,10 @@ public abstract class ClientLevelMixin implements ClientLevelEntityCollector {
             if (predicate.test(entity)) {
                 result.add(entity);
                 if (result.size() >= limit) {
-                    return AbortableIterationConsumer.Continuation.ABORT;
+                    return Continuation.ABORT;
                 }
             }
-            return AbortableIterationConsumer.Continuation.CONTINUE;
+            return Continuation.CONTINUE;
         });
     }
 }

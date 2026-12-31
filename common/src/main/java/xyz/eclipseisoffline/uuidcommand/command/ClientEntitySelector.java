@@ -10,9 +10,9 @@ import java.util.function.Predicate;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.selector.EntitySelector;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.AABB;
@@ -36,10 +36,10 @@ public class ClientEntitySelector extends EntitySelector {
                 ((EntitySelectorAccessor) selector).getEntityUUID(),
                 ((EntitySelectorAccessor) selector).getType() == EntitySelectorAccessor.getAnyType()
                         ? null : (EntityType<?>) ((EntitySelectorAccessor) selector).getType(),
-                ((EntitySelectorAccessor) selector).getUsesSelector());
+                true);
     }
 
-    public UUIDHolder getClientEntity(SharedSuggestionProvider source) throws CommandSyntaxException {
+    public UUIDHolder getClientEntity(SuggestionContext source) throws CommandSyntaxException {
         List<UUIDHolder> list = getClientEntities(source);
         if (list.isEmpty()) {
             throw EntityArgument.NO_ENTITIES_FOUND.create();
@@ -50,7 +50,7 @@ public class ClientEntitySelector extends EntitySelector {
         return list.getFirst();
     }
 
-    public List<UUIDHolder> getClientEntities(SharedSuggestionProvider source) {
+    public List<UUIDHolder> getClientEntities(SuggestionContext source) {
         List<UUIDHolder> entities = new ArrayList<>(getUnfilteredClientEntities(source).stream()
                 .filter(entity -> entity.getType().isEnabled(source.enabledFeatures()))
                 .map(entity -> (UUIDHolder) entity)
@@ -61,7 +61,7 @@ public class ClientEntitySelector extends EntitySelector {
         return entities;
     }
 
-    private List<PlayerInfo> getClientPlayerEntries(SharedSuggestionProvider source) {
+    private List<PlayerInfo> getClientPlayerEntries(SuggestionContext source) {
         PlayerInfo player = null;
 
         if (((EntitySelectorAccessor) this).getPlayerName() != null) {
@@ -77,7 +77,7 @@ public class ClientEntitySelector extends EntitySelector {
         return Collections.emptyList();
     }
 
-    private List<? extends Entity> getUnfilteredClientEntities(SharedSuggestionProvider source) {
+    private List<? extends Entity> getUnfilteredClientEntities(SuggestionContext source) {
         // Not implemented from server side: player-only selectors
         // Discarded local world check, since localWordOnly is always true
         if (((EntitySelectorAccessor) this).getPlayerName() != null) {

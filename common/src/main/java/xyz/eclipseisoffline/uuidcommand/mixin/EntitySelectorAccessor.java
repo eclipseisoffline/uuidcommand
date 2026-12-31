@@ -45,9 +45,6 @@ public interface EntitySelectorAccessor {
     boolean getCurrentEntity();
 
     @Accessor
-    boolean getUsesSelector();
-
-    @Accessor
     @Nullable AABB getAabb();
 
     @Accessor

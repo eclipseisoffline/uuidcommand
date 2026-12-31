@@ -6,7 +6,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import xyz.eclipseisoffline.uuidcommand.UUIDCommand;
 
 import java.util.function.Consumer;
@@ -29,10 +29,10 @@ public class UUIDCommandFabric extends UUIDCommand implements ModInitializer, Cl
     }
 
     @Override
-    protected void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> registerer) {
+    protected void registerClientCommands(Consumer<CommandDispatcher<SuggestionContext>> registerer) {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, _) -> {
-            //noinspection rawtypes,unchecked - FabricClientCommandSource is implemented on ClientSuggestionProvider
-            registerer.accept((CommandDispatcher) dispatcher);
+            //noinspection unchecked
+            registerer.accept((CommandDispatcher<SuggestionContext>) (Object) dispatcher);
         });
     }
 }

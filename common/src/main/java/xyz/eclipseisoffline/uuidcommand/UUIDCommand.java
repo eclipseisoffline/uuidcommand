@@ -4,11 +4,12 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.selector.EntitySelector;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.NbtUtils;
@@ -27,7 +28,7 @@ public abstract class UUIDCommand {
     protected void initialize() {
         registerCommands(dispatcher -> dispatcher.register(
                 Commands.literal("uuid")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("entity", EntityArgument.entity())
                                 .executes(context -> {
                                     UUIDHolder entity = (UUIDHolder) EntityArgument.getEntity(context, "entity");
@@ -50,19 +51,20 @@ public abstract class UUIDCommand {
 
                                     ClientCommandUtil.sendFeedback(context.getSource(), uuidCommand(entity));
                                     return 0;
-                                }))
+                                })
+                        )
         ));
     }
 
     protected abstract void registerCommands(Consumer<CommandDispatcher<CommandSourceStack>> registerer);
 
-    protected abstract void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> registerer);
+    protected abstract void registerClientCommands(Consumer<CommandDispatcher<SuggestionContext>> registerer);
 
-    private LiteralArgumentBuilder<SharedSuggestionProvider> clientLiteral(String literal) {
+    private LiteralArgumentBuilder<SuggestionContext> clientLiteral(String literal) {
         return LiteralArgumentBuilder.literal(literal);
     }
 
-    private <T> RequiredArgumentBuilder<SharedSuggestionProvider, ?> clientArgument(String name, ArgumentType<T> type) {
+    private <T> RequiredArgumentBuilder<SuggestionContext, ?> clientArgument(String name, ArgumentType<T> type) {
         return RequiredArgumentBuilder.argument(name, type);
     }
 
